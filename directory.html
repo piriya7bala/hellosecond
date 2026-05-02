@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<style>
+body { font-family: sans-serif; }
+.card { border: 1px solid #ccc; padding: 15px; margin-bottom: 10px; width: 250px;
+background-color: #f9f9f9; }
+.card h3 { margin: 0 0 5px 0; }
+.card p { margin: 0; color: #555; }
+.manager { border-left: 5px solid blue; }
+</style>
+<body>
+<h2>Company Directory</h2>
+<div id="container"></div>
+<script>
+// Array of Objects!
+const employees = [
+{ name: "Sarah Smith", title: "Software Engineer", isManager: false },
+{ name: "John Doe", title: "Project Manager", isManager: true },
+{ name: "Emily Chen", title: "UX Designer", isManager: false }
+];
+const container = document.getElementById('container');
+let htmlString = "";
+
+
+employees.forEach(employee => {
+  
+  const managerClass = employee.isManager ? "manager" : "";
+  const { name, title, isManager } = employee;
+
+  
+  htmlString += `
+    <div class="card ${managerClass}">
+      <h3>${name}</h3>
+      <p>${title}</p>
+    </div>
+  `;
+});
+
+// Inject into DOM
+container.innerHTML = htmlString;
+</script>
+</body>
+</html>
